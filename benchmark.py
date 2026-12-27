@@ -9,6 +9,8 @@ questions = [
     "Why do we use cross-validation?",
 ]
 
+chat(model=MODEL, messages=[{"role": "user", "content": "Hi"}])  # warm-up, not recorded
+
 with open("results.csv", "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerow(["model", "question", "answer", "tokens",
