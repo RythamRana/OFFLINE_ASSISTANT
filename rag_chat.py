@@ -1,37 +1,35 @@
+import math
 import re
 from pathlib import Path
 
-from ollama import chat
-
-STOPWORDS = {"a", "an", "the", "is", "are", "what", "why", "how", "when",
-             "of", "in", "to", "and", "or", "can", "do", "does"}
-
-def words(text):
-    return set(re.findall(r"[a-z0-9]+", text.lower())) - STOPWORDS
+from ollama import chat, embed
 
 paragraphs = []
 for path in Path("notes").glob("*.txt"):
     text = path.read_text(encoding="utf-8", errors="replace")
     paragraphs += [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-print("Loaded", len(paragraphs), "paragraphs")
 
-def retrieve(question):
-    q = words(question)
-    scored = [(len(q & words(p)), p) for p in paragraphs]
-    scored.sort(reverse=True)
-    return [p for score, p in scored[:2] if score > 0]
+def get_vectors(texts):
+    return embed(model="nomic-embed-text", input=texts).embeddings
+
+def similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.hypot(*a) * math.hypot(*b))
+
+vectors = get_vectors(["search_document: " + p for p in paragraphs])
+print("Indexed", len(paragraphs), "paragraphs")
 
 while True:
     question = input("\nYou (or exit): ").strip()
     if question.lower() == "exit":
         break
-
-    found = retrieve(question)
-    if not found:
-        print("Not in your notes.")
+    if not question:
         continue
 
-    context = "\n\n".join(found)
+    q = get_vectors(["search_query: " + question])[0]
+    scored = sorted(((similarity(q, v), p) for v, p in zip(vectors, paragraphs)), reverse=True)
+    context = "\n\n".join(p for score, p in scored[:2])
+
     response = chat(
         model="llama3.2:3b",
         messages=[
@@ -41,4 +39,5 @@ while True:
         options={"temperature": 0},
     )
     print(response.message.content)
-    print("\n--- Paragraphs used ---\n" + context)
+    print("\nTop scores:", [round(score, 2) for score, p in scored[:2]])
+    print("--- Paragraphs used ---\n" + context)
