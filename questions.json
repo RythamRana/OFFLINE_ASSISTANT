@@ -1,0 +1,14 @@
+[
+  {
+    "question": "In machine learning, what is data leakage?",
+    "reference": "Training uses information that won't be available at prediction time, so validation scores are misleadingly high."
+  },
+  {
+    "question": "In machine learning, what is overfitting?",
+    "reference": "The model learns noise in the training data, so it does well on training data but poorly on new data."
+  },
+  {
+    "question": "Why do we use cross-validation?",
+    "reference": "To estimate performance on unseen data more reliably by validating on several different splits."
+  }
+]
