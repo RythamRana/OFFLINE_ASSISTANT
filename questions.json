@@ -1,14 +1,152 @@
 [
   {
-    "question": "In machine learning, what is data leakage?",
-    "reference": "Training uses information that won't be available at prediction time, so validation scores are misleadingly high."
+    "type": "recall",
+    "question": "What is an operating system?",
+    "reference": "System software that manages hardware and resources and provides services to programs."
   },
   {
-    "question": "In machine learning, what is overfitting?",
-    "reference": "The model learns noise in the training data, so it does well on training data but poorly on new data."
+    "type": "recall",
+    "question": "What is a process?",
+    "reference": "A program in execution."
   },
   {
-    "question": "Why do we use cross-validation?",
-    "reference": "To estimate performance on unseen data more reliably by validating on several different splits."
+    "type": "recall",
+    "question": "What is a thread?",
+    "reference": "The basic unit of CPU execution within a process."
+  },
+  {
+    "type": "recall",
+    "question": "What information is stored in a Process Control Block (PCB)?",
+    "reference": "Process ID, state, program counter, registers, scheduling information, memory-management information and I/O status."
+  },
+  {
+    "type": "recall",
+    "question": "What is a system call?",
+    "reference": "The interface through which a program requests a service from the kernel."
+  },
+  {
+    "type": "recall",
+    "question": "What is a context switch?",
+    "reference": "Saving the state of the running process or thread and restoring that of another."
+  },
+  {
+    "type": "recall",
+    "question": "What are the four necessary conditions for deadlock?",
+    "reference": "Mutual exclusion, hold and wait, no preemption and circular wait."
+  },
+  {
+    "type": "recall",
+    "question": "What is virtual memory?",
+    "reference": "An abstraction that gives each process its own address space, which can exceed physical memory by using disk."
+  },
+  {
+    "type": "recall",
+    "question": "What is a page fault?",
+    "reference": "A trap raised when a referenced page is not currently mapped in physical memory."
+  },
+  {
+    "type": "recall",
+    "question": "What is a semaphore?",
+    "reference": "An integer synchronization variable accessed through atomic wait and signal operations."
+  },
+  {
+    "type": "why_how",
+    "question": "Why does an operating system need both user mode and kernel mode?",
+    "reference": "To stop user programs from directly running privileged instructions or damaging the OS and other processes."
+  },
+  {
+    "type": "why_how",
+    "question": "How does a context switch take place?",
+    "reference": "The kernel saves the current registers and program counter, picks the next task, restores its state and switches address space if needed."
+  },
+  {
+    "type": "why_how",
+    "question": "Why can First Come First Served scheduling cause the convoy effect?",
+    "reference": "A long CPU burst makes all the shorter jobs behind it wait."
+  },
+  {
+    "type": "why_how",
+    "question": "How can a very small time quantum hurt Round Robin performance?",
+    "reference": "The CPU spends a large share of its time context switching instead of doing useful work."
+  },
+  {
+    "type": "why_how",
+    "question": "Why can a race condition occur when threads share data?",
+    "reference": "Operations on shared data can interleave, so the result depends on timing."
+  },
+  {
+    "type": "why_how",
+    "question": "How does the Banker's algorithm avoid deadlock?",
+    "reference": "It grants a request only if the resulting state is safe, meaning all processes can still finish in some order."
+  },
+  {
+    "type": "why_how",
+    "question": "Why does thrashing occur?",
+    "reference": "Processes lack enough frames for their working sets, so they keep faulting and spend most of their time paging."
+  },
+  {
+    "type": "why_how",
+    "question": "How does a Translation Lookaside Buffer (TLB) speed up address translation?",
+    "reference": "It caches recent page-to-frame translations, avoiding a page table access on a hit."
+  },
+  {
+    "type": "why_how",
+    "question": "Why can FIFO page replacement suffer from Belady's anomaly?",
+    "reference": "FIFO lacks the stack property, so adding frames can sometimes increase page faults."
+  },
+  {
+    "type": "why_how",
+    "question": "How can priority scheduling lead to starvation, and how does aging help?",
+    "reference": "Low-priority processes may wait indefinitely. Aging gradually raises their priority."
+  },
+  {
+    "type": "compare",
+    "question": "Process vs thread?",
+    "reference": "Processes have separate address spaces. Threads of one process share memory and resources but have their own stacks and registers."
+  },
+  {
+    "type": "compare",
+    "question": "Preemptive vs non-preemptive scheduling?",
+    "reference": "Preemptive scheduling can take the CPU away from a running process. Non-preemptive scheduling waits until it blocks, yields or finishes."
+  },
+  {
+    "type": "compare",
+    "question": "Paging vs segmentation?",
+    "reference": "Paging uses fixed-size blocks. Segmentation uses variable-size logical units such as code and stack."
+  },
+  {
+    "type": "compare",
+    "question": "Mutex vs binary semaphore?",
+    "reference": "A mutex has an owner that must unlock it. A binary semaphore can be signalled by another thread."
+  },
+  {
+    "type": "compare",
+    "question": "Internal vs external fragmentation?",
+    "reference": "Internal is wasted space inside allocated blocks. External is free space split into pieces too small or scattered to use."
+  },
+  {
+    "type": "calculation",
+    "question": "Three processes arrive at time 0 in the order P1, P2, P3, with burst times of 6, 3 and 9 ms. What is the average waiting time under FCFS?",
+    "reference": "5 ms (waiting times 0, 6 and 9 ms)."
+  },
+  {
+    "type": "calculation",
+    "question": "Four processes arrive at time 0 with burst times of 8, 4, 2 and 6 ms. What is the average turnaround time under non-preemptive SJF?",
+    "reference": "10 ms (completion times 2, 6, 12 and 20 ms)."
+  },
+  {
+    "type": "calculation",
+    "question": "A system uses 32-bit logical addresses and 4 KB pages. How many entries does a single-level page table have?",
+    "reference": "2^20 = 1,048,576 entries."
+  },
+  {
+    "type": "calculation",
+    "question": "For the reference string 1, 2, 3, 4, 1, 2, 5 with 3 initially empty frames, how many page faults occur under LRU?",
+    "reference": "7 page faults."
+  },
+  {
+    "type": "calculation",
+    "question": "TLB lookup takes 10 ns, memory access takes 100 ns and the TLB hit ratio is 90%. The TLB is checked on every access, there is a single-level page table and there are no page faults. What is the effective access time?",
+    "reference": "120 ns, from 0.9 x 110 + 0.1 x 210."
   }
 ]
