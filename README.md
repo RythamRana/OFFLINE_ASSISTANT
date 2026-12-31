@@ -6,13 +6,57 @@ Answers questions from my own notes using local models. No cloud API.
 Notes are split into paragraphs and embedded with nomic-embed-text.
 The two closest paragraphs go to llama3.2:3b, which answers from them.
 
-## Run it
-1. Install Ollama, then:
-   `ollama pull llama3.2:3b` and `ollama pull nomic-embed-text`
-2. `pip install -r requirements.txt`
-3. Put `.txt` notes in a `notes/` folder
-4. `python rag_chat.py`
+## Setup guide
 
+### What you need
+- Python (tested with 3.14) and Git
+- [Ollama](https://ollama.com/download), installed and running
+- About 2.5 GB of disk space for the two models
+- Internet for setup only
+
+### 1. Get the code
+```
+git clone https://github.com/RythamRana/OFFLINE_ASSISTANT.git
+cd OFFLINE_ASSISTANT
+```
+
+### 2. Create a virtual environment
+Windows:
+```
+python -m venv .venv
+.venv\Scripts\activate
+```
+Mac or Linux:
+```
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install libraries and models
+```
+pip install -r requirements.txt
+ollama pull llama3.2:3b
+ollama pull nomic-embed-text
+```
+
+### 4. Add your notes
+Create a folder named `notes` and put at least one `.txt` file in it.
+Leave a blank line between topics.
+
+### 5. Run
+```
+python rag_chat.py
+```
+Type a question, or `exit` to quit.
+
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| `ollama` is not recognised | Install Ollama, then open a new terminal |
+| Model not found | Run the `ollama pull` commands again |
+| No module named `ollama` | Activate `.venv`, then reinstall the libraries |
+| Cannot connect to Ollama | Open the Ollama app |
+| PowerShell blocks activation | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 ## Retrieval results
 Top paragraph correct, on 8 questions about my OS notes:
 
