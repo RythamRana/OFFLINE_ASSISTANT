@@ -1,0 +1,465 @@
+model,type,question,reference,answer,tokens_per_sec,seconds,memory_gb,stopped_by,score
+llama3.2:3b,recall,What is an operating system?,System software that manages hardware and resources and provides services to programs.,"An operating system (OS) is a software that manages computer hardware resources and provides a platform for running applications. It acts as an intermediary between computer hardware and user-level applications, controlling the allocation of system resources such as memory, CPU time, and storage. The OS also provides a user interface, handles input/output operations, and manages security and access control. Examples of popular operating systems include Windows, macOS, and Linux. The OS plays a crucial role in enabling efficient and effective use of computer hardware and software resources.",8.45,13.11,2.57,stop,2
+llama3.2:3b,recall,What is a process?,A program in execution.,"In operating systems, a process is a program in execution, managed by the OS. It's a self-contained unit of execution, including the program's code, data, and resources. Each process has its own memory space, CPU time, and system resources. When a process is created, the OS allocates resources and starts executing the program. The process can be in one of several states: running, waiting, sleeping, or terminated. The OS manages processes to ensure efficient use of system resources and to prevent conflicts between processes. Think of a process like a separate program running on the computer.",8.5,14.67,2.57,stop,2
+llama3.2:3b,recall,What is a thread?,The basic unit of CPU execution within a process.,"A thread is a lightweight process that runs concurrently with other threads within the same process. It's a fundamental concept in operating systems, allowing multiple tasks to be executed simultaneously, improving system responsiveness and efficiency. A thread shares the same memory space as the parent process and has its own program counter, stack, and local variables. Threads are created using a thread creation function, and they can be synchronized using locks, semaphores, or other synchronization primitives to ensure safe and efficient execution. This enables multiple tasks to be executed concurrently, improving overall system performance.",8.53,13.57,2.57,stop,2
+llama3.2:3b,recall,What information is stored in a Process Control Block (PCB)?,"Process ID, state, program counter, registers, scheduling information, memory-management information and I/O status.","A Process Control Block (PCB) is a data structure that stores information about a process in an operating system. The typical information stored in a PCB includes:
+
+* Process ID (PID)
+* Process name
+* Process status (running, waiting, etc.)
+* Memory allocation (virtual and physical)
+* CPU allocation
+* I/O status
+* Priority
+* Scheduling information
+* Exit status
+
+The PCB acts as a container for a process, holding all the necessary information to manage and control the process. It is used by the operating system to schedule, allocate, and terminate processes.",8.36,15.26,2.57,stop,1
+llama3.2:3b,recall,What is a system call?,The interface through which a program requests a service from the kernel.,"A system call is a request made by a program to the operating system (OS) to perform a specific task or service. System calls allow a program to interact with the OS and access its resources, such as files, processes, and memory. They are used to perform tasks that are not possible or are too complex for a program to do on its own, such as process creation, file I/O, and network communication. System calls are typically made using a specific interface, such as a system call API or a library function.",8.53,13.25,2.57,stop,2
+llama3.2:3b,recall,What is a context switch?,Saving the state of the running process or thread and restoring that of another.,"A context switch is the process of switching from one task or process to another, requiring the operating system to temporarily suspend and resume the execution of the current task. This involves saving the current state of the process, including its registers, memory, and program counter, and restoring the state of the new process. Context switching is necessary to allow multiple tasks to run concurrently, improving system responsiveness and efficiency. It's a fundamental concept in operating system design, and is typically handled by the operating system's scheduler.",8.53,12.41,2.57,stop,2
+llama3.2:3b,recall,What are the four necessary conditions for deadlock?,"Mutual exclusion, hold and wait, no preemption and circular wait.","The four necessary conditions for deadlock to occur are:
+
+1. **Mutual Exclusion**: Two or more processes must be unable to use a common resource simultaneously.
+2. **Hold and Wait**: A process must be holding a resource and waiting for another resource that it needs to complete its task.
+3. **No Preemption**: The operating system cannot forcibly take away a resource from a process that is holding it.
+4. **Circular Wait**: A process must be waiting for a resource that is already held by another process, creating a circular dependency.",8.45,13.96,2.57,stop,2
+llama3.2:3b,recall,What is virtual memory?,"An abstraction that gives each process its own address space, which can exceed physical memory by using disk.","Virtual memory is a memory management technique used by operating systems to provide a large address space to applications. It combines physical RAM with a portion of the hard drive to provide more memory than is physically available. When the system runs low on physical RAM, the operating system swaps out (or pages out) unused data from RAM to the hard drive, freeing up space in RAM. This process is called paging. When needed, the data is swapped back into RAM, allowing the system to continue running applications efficiently.",8.42,12.76,2.57,stop,1
+llama3.2:3b,recall,What is a page fault?,A trap raised when a referenced page is not currently mapped in physical memory.,A page fault is an event that occurs when a process attempts to access a memory page that is not currently in physical memory. The operating system must then retrieve the page from the disk storage (hard drive or solid-state drive) and bring it into physical memory. This process is called a page fault. The operating system handles page faults by swapping out the old page that is no longer needed and bringing in the new page. This helps to manage memory efficiently and prevent memory exhaustion.,8.52,11.87,2.57,stop,1
+llama3.2:3b,recall,What is a semaphore?,An integer synchronization variable accessed through atomic wait and signal operations.,"A semaphore is a variable or data structure that controls access to a shared resource by multiple processes or threads. It acts as a gatekeeper, allowing only one process to access the resource at a time, while preventing others from doing so simultaneously. Semaphores are used to synchronize access to resources, prevent deadlocks, and ensure that resources are used efficiently. They are commonly used in operating systems to manage shared memory, I/O devices, and other system resources. Think of a semaphore as a traffic light, controlling the flow of processes to a shared resource.",8.44,13.8,2.57,stop,2
+llama3.2:3b,why_how,Why does an operating system need both user mode and kernel mode?,To stop user programs from directly running privileged instructions or damaging the OS and other processes.,"An operating system needs both user mode and kernel mode to provide a balance between security, efficiency, and flexibility. 
+
+**User Mode**: Allows applications to run safely, with limited access to system resources, reducing the risk of system crashes and security breaches.
+
+**Kernel Mode**: Provides direct access to system resources, enabling the operating system to manage hardware, handle interrupts, and perform critical tasks, ensuring the system's stability and responsiveness.
+
+This dual-mode approach enables the operating system to efficiently manage system resources while maintaining application security and stability.",8.36,13.64,2.57,stop,2
+llama3.2:3b,why_how,How does a context switch take place?,"The kernel saves the current registers and program counter, picks the next task, restores its state and switches address space if needed.","A context switch is the process of switching from one process to another in a multi-tasking operating system. It involves the following steps:
+
+1. Save the current process's state (registers, memory, etc.)
+2. Restore the new process's state from its context switch data structure
+3. Update the CPU's registers to reflect the new process's context
+4. Switch to the new process's program counter (PC) and instruction pointer (IP)
+
+This process allows the operating system to efficiently manage multiple processes, switching between them quickly and seamlessly.",8.53,13.79,2.57,stop,0
+llama3.2:3b,why_how,Why can First Come First Served scheduling cause the convoy effect?,A long CPU burst makes all the shorter jobs behind it wait.,"In First Come First Served (FCFS) scheduling, the convoy effect occurs because the operating system prioritizes the next request in the queue, regardless of the current process's priority. When a process is waiting for a resource, it will be preempted by a new request, even if the waiting process is more important. This can lead to a ""convoy"" of processes waiting for resources, as each new request adds to the queue, causing the waiting process to be delayed. As a result, the system's responsiveness and throughput are compromised.",8.5,14.01,2.57,stop,1
+llama3.2:3b,why_how,How can a very small time quantum hurt Round Robin performance?,The CPU spends a large share of its time context switching instead of doing useful work.,"In Round Robin (RR) scheduling, a small time quantum can hurt performance in several ways:
+
+1. **Context Switching Overhead**: Frequent context switching due to small time quanta can lead to significant overhead, reducing overall system performance.
+2. **Inefficient Resource Utilization**: Small time quanta may not allow the operating system to fully utilize the available CPU resources, leading to idle time and wasted resources.
+3. **Increased Context Switching Rate**: Smaller time quanta can result in a higher context switching rate, which can lead to increased overhead and decreased performance.
+
+This can lead to poor system performance.",8.45,15.81,2.57,stop,2
+llama3.2:3b,why_how,Why can a race condition occur when threads share data?,"Operations on shared data can interleave, so the result depends on timing.","A race condition occurs when multiple threads access shared data simultaneously, and the outcome depends on the relative timing of their executions. This can lead to unpredictable behavior, such as:
+
+* Incorrect results
+* Data corruption
+* System crashes
+
+When threads access shared data, they may interfere with each other's operations, causing the program to behave unexpectedly. For example, if two threads try to update the same variable at the same time, the final value may be inconsistent. This is because the order in which the threads execute is not guaranteed, making it difficult to predict the outcome.",8.51,14.25,2.57,stop,1
+llama3.2:3b,why_how,How does the Banker's algorithm avoid deadlock?,"It grants a request only if the resulting state is safe, meaning all processes can still finish in some order.","The Banker's algorithm avoids deadlock by using a set of rules to determine whether a request can be granted. Here's a simplified overview:
+
+1. Check if the requested resources are available.
+2. Check if the requesting process has a safe sequence of resource allocations.
+3. If both conditions are met, grant the request.
+4. If not, check if the request can be granted without causing a deadlock.
+
+The algorithm uses a set of matrices to track resource availability and process requirements. It also uses a ""safe sequence"" to ensure that no process is blocked indefinitely.",8.37,14.67,2.57,stop,0
+llama3.2:3b,why_how,Why does thrashing occur?,"Processes lack enough frames for their working sets, so they keep faulting and spend most of their time paging.","Thrashing occurs when a computer system is unable to allocate sufficient memory to a process, causing it to repeatedly allocate and deallocate memory. This happens when the system is running low on free memory, and the operating system is unable to find a contiguous block of memory to allocate to the process. As a result, the system spends more time searching for memory than actually running the process, leading to a decrease in overall system performance. This can be caused by a lack of available memory, a high number of processes competing for memory, or a poorly optimized system.",8.39,14.15,2.57,stop,1
+llama3.2:3b,why_how,How does a Translation Lookaside Buffer (TLB) speed up address translation?,"It caches recent page-to-frame translations, avoiding a page table access on a hit.","A Translation Lookaside Buffer (TLB) is a small, fast cache that stores recently translated memory addresses. It speeds up address translation by:
+
+1. Reducing the number of times the CPU needs to access the main memory hierarchy.
+2. Providing a quick lookup for recently accessed addresses.
+3. Minimizing the number of page table updates.
+
+When the CPU accesses a memory address, it first checks the TLB to see if the translation is already cached. If it is, the CPU can use the cached translation, reducing the time it takes to access the memory.",8.46,14.78,2.57,stop,0
+llama3.2:3b,why_how,Why can FIFO page replacement suffer from Belady's anomaly?,"FIFO lacks the stack property, so adding frames can sometimes increase page faults.","FIFO (First-In-First-Out) page replacement suffers from Belady's anomaly because it doesn't consider the number of references a page has made to the memory. In FIFO, the page that was brought in first is always replaced when the memory is full. However, if a page has made many references to the memory, it is likely to be needed again soon. As a result, the page that was brought in first may be replaced, even if it is likely to be needed again soon, rather than the page that has made the most references.",8.52,14.28,2.57,stop,0
+llama3.2:3b,why_how,"How can priority scheduling lead to starvation, and how does aging help?",Low-priority processes may wait indefinitely. Aging gradually raises their priority.,"Priority scheduling can lead to starvation when a process with a high priority is unable to run due to other processes with lower priorities having higher CPU bursts. This can cause the high-priority process to be delayed indefinitely.
+
+Aging helps mitigate starvation by introducing a time slice (time quantum) for each process. When a process is not running, it is ""aged"" and given a chance to run after a certain time period. This ensures that even the lowest-priority process will eventually get a chance to run, preventing starvation.",8.35,13.6,2.57,stop,2
+llama3.2:3b,compare,Process vs thread?,Processes have separate address spaces. Threads of one process share memory and resources but have their own stacks and registers.,"In operating systems, a process and a thread are related but distinct concepts.
+
+A **process** is an independent unit of execution that runs in its own memory space. Each process has its own program counter, stack, and memory space. When a process terminates, its memory space is released.
+
+A **thread**, on the other hand, is a lightweight process that shares the same memory space as other threads in the same process. Threads are scheduled and executed by the operating system, and they can communicate with each other through shared memory.",8.5,13.23,2.57,stop,1
+llama3.2:3b,compare,Preemptive vs non-preemptive scheduling?,"Preemptive scheduling can take the CPU away from a running process. Non-preemptive scheduling waits until it blocks, yields or finishes.","Preemptive and non-preemptive scheduling are two approaches to scheduling in operating systems.
+
+**Preemptive Scheduling:**
+In preemptive scheduling, the operating system can interrupt and suspend a running process to give priority to another process. This allows for efficient use of system resources and prevents a single process from monopolizing the CPU.
+
+**Non-Preemptive Scheduling:**
+In non-preemptive scheduling, the operating system allows a process to run until it voluntarily yields control or is interrupted by an external event. This approach is simpler but can lead to poor system performance due to process starvation.",8.34,15.56,2.57,stop,0
+llama3.2:3b,compare,Paging vs segmentation?,Paging uses fixed-size blocks. Segmentation uses variable-size logical units such as code and stack.,"Paging and segmentation are two memory management techniques used in operating systems.
+
+**Paging:**
+Divides memory into fixed-size blocks called pages, which are swapped in and out of physical memory. The CPU uses a page table to map virtual addresses to physical addresses. This technique is used in systems with limited physical memory.
+
+**Segmentation:**
+Divides memory into fixed-size blocks called segments, which are allocated to specific processes. Each process has its own segment table, which maps virtual addresses to physical addresses. This technique is used in systems with more physical memory, as it allows for more efficient use of memory.",8.53,15.22,2.57,stop,0
+llama3.2:3b,compare,Mutex vs binary semaphore?,A mutex has an owner that must unlock it. A binary semaphore can be signalled by another thread.,"Mutex (Mutual Exclusion) and Binary Semaphore are both synchronization primitives used to protect shared resources from concurrent access.
+
+**Mutex:**
+A mutex is a lock that allows only one thread to access a shared resource at a time. It's a more lightweight and efficient option, but can lead to deadlocks if not used carefully.
+
+**Binary Semaphore:**
+A binary semaphore is a semaphore with two states: available (0) and occupied (1). It allows multiple threads to access a shared resource, but with limited concurrency. It's more suitable for scenarios where multiple threads need to access a resource simultaneously.
+
+In general, use a mutex when you need exclusive access to a resource, and a binary semaphore when you need to share access to a resource among multiple threads.",8.49,18.86,2.57,stop,1
+llama3.2:3b,compare,Internal vs external fragmentation?,Internal is wasted space inside allocated blocks. External is free space split into pieces too small or scattered to use.,"Internal fragmentation and external fragmentation are two types of fragmentation that occur in operating systems.
+
+**Internal Fragmentation**: This occurs when a process is allocated a contiguous block of memory, but the block is not fully used. The remaining space is wasted, resulting in internal fragmentation.
+
+**External Fragmentation**: This occurs when a process is allocated a non-contiguous block of memory, leaving gaps between blocks. These gaps are not used by the process, resulting in external fragmentation.
+
+Both types of fragmentation can lead to inefficient use of memory, reducing the overall performance of the system.",8.49,14.01,2.57,stop,0
+llama3.2:3b,calculation,"Three processes arrive at time 0 in the order P1, P2, P3, with burst times of 6, 3 and 9 ms. What is the average waiting time under FCFS?","5 ms (waiting times 0, 6 and 9 ms).","To find the average waiting time under FCFS, we need to calculate the total waiting time and divide it by the number of processes.
+
+1. P1 waits for 0 + 3 + 6 = 9 ms
+2. P2 waits for 3 + 6 + 9 = 18 ms
+3. P3 waits for 6 + 9 + 9 = 24 ms
+
+Total waiting time = 9 + 18 + 24 = 51 ms
+
+Average waiting time = Total waiting time / Number of processes = 51 / 3 = 17 ms",8.15,17.02,2.57,stop,0
+llama3.2:3b,calculation,"Four processes arrive at time 0 with burst times of 8, 4, 2 and 6 ms. What is the average turnaround time under non-preemptive SJF?","10 ms (completion times 2, 6, 12 and 20 ms).","To calculate the average turnaround time under non-preemptive SJF, we need to calculate the completion time of each process and then find the average turnaround time.
+
+1. Process 1: Burst time = 8 ms, Completion time = 8 ms
+2. Process 2: Burst time = 4 ms, Completion time = 4 ms
+3. Process 3: Burst time = 2 ms, Completion time = 6 ms
+4. Process 4: Burst time = 6 ms, Completion time = 12 ms
+
+Turnaround time = Completion time - Arrival time
+= 8, 4, 6, 12 ms
+Average turnaround time = (8 + 4 + 6 + 12) / 4
+= 30 / 4
+= 7.5 ms",8.36,22.3,2.57,stop,0
+llama3.2:3b,calculation,A system uses 32-bit logical addresses and 4 KB pages. How many entries does a single-level page table have?,"2^20 = 1,048,576 entries.","To find the number of entries in a single-level page table, we need to calculate the total number of possible addresses.
+
+32-bit logical addresses = 2^32 = 4,294,967,296
+
+Since each page is 4 KB, we divide the total number of logical addresses by the page size:
+
+4,294,967,296 / 4 KB = 1,073,741,824
+
+So, a single-level page table has 1,073,741,824 entries.",8.49,13.7,2.57,stop,0
+llama3.2:3b,calculation,"For the reference string 1, 2, 3, 4, 1, 2, 5 with 3 initially empty frames, how many page faults occur under LRU?",7 page faults.,"To calculate the number of page faults under LRU, we need to find the order of pages in the frames.
+
+Initial frames: [empty, empty, empty]
+Page 1: [1]
+Page 2: [1, 2]
+Page 3: [1, 2, 3]
+Page 4: [1, 2, 3, 4]
+Page 5: [1, 2, 3, 4, 5]
+
+Since the order of pages is maintained, we can see that the page faults occur at:
+
+- Page 1 (first access)
+- Page 2 (second access)
+- Page 3 (third access)
+- Page 4 (fourth access)
+- Page 5 (fifth access)
+
+There are 5 page faults.",7.74,23.43,2.57,stop,0
+llama3.2:3b,calculation,"TLB lookup takes 10 ns, memory access takes 100 ns and the TLB hit ratio is 90%. The TLB is checked on every access, there is a single-level page table and there are no page faults. What is the effective access time?","120 ns, from 0.9 x 110 + 0.1 x 210.","To calculate the effective access time, we need to consider the time spent in the TLB and the time spent in memory.
+
+Time spent in TLB: 10 ns (TLB lookup)
+Time spent in memory: 100 ns (memory access)
+
+Since the TLB hit ratio is 90%, the time spent in TLB is 10 ns * 0.9 = 9 ns.
+
+The time spent in memory is 100 ns, but since it's a TLB miss, we need to add the time spent in TLB to it. 
+
+Effective access time = 9 ns (TLB) + 100 ns (memory) = 109 ns.",8.15,19.48,2.57,stop,2
+qwen3.5:4b,recall,What is an operating system?,System software that manages hardware and resources and provides services to programs.,"An operating system (OS) is system software that manages computer hardware and provides common services for application software. It acts as a bridge between users and the physical components of the machine, handling critical tasks like memory management, process scheduling, file storage, and input/output operations. By abstracting complex hardware details, the OS allows programmers to write applications without worrying about specific device drivers or low-level instructions. Examples include Windows, macOS, Linux, and Android. Without an OS, a computer would be difficult to use directly for most tasks.",5.8,20.96,3.15,stop,2
+qwen3.5:4b,recall,What is a process?,A program in execution.,"A process is an executing instance of a program, distinct from the program itself. It consists of the program code, current activity (registers, stack), and data. The operating system manages processes to maximize CPU utilization by switching between them. Each process has a unique Process ID (PID) and exists in various states: new, ready, running, waiting, or terminated. While threads share memory within a process, processes are isolated for security and stability, ensuring one process's failure doesn't crash the entire system.",5.74,20.34,3.15,stop,2
+qwen3.5:4b,recall,What is a thread?,The basic unit of CPU execution within a process.,"A thread, or lightweight process, is the smallest unit of execution within a process that can be scheduled by the OS. Unlike processes, threads share the same memory space (heap, stack base, global variables) but have their own register set and program counter. This allows threads to communicate efficiently via shared memory without expensive context switches between separate address spaces. Threads enable parallelism within a single application, improving responsiveness and resource utilization while reducing overhead compared to creating new processes.",5.81,18.7,3.15,stop,2
+qwen3.5:4b,recall,What information is stored in a Process Control Block (PCB)?,"Process ID, state, program counter, registers, scheduling information, memory-management information and I/O status.","A Process Control Block (PCB) stores critical data for process management, including:
+*   **Process State**: CPU registers, program counter, and status flags.
+*   **Program Counter**: Address of the next instruction to execute.
+*   **Memory Management**: Base and limit registers, page tables, and memory allocation details.
+*   **Accounting Information**: CPU time used, process priority, and I/O statistics.
+*   **Control Information**: Pointers to parent/child processes, PCBs of other processes, and open files.
+
+The OS uses the PCB to suspend/resume processes, switch contexts, and manage resources efficiently.",5.81,26.06,3.15,stop,2
+qwen3.5:4b,recall,What is a system call?,The interface through which a program requests a service from the kernel.,"A system call is the primary mechanism for user-space applications to request services from the kernel. It acts as a controlled interface, allowing programs to access hardware resources or perform privileged operations (like file I/O or process creation) that are restricted to the operating system core. When invoked, the CPU switches from user mode to kernel mode, executes the requested function, and returns control to the application. This ensures security and stability by preventing unauthorized direct hardware manipulation while enabling complex multitasking capabilities.",5.72,19.42,3.15,stop,2
+qwen3.5:4b,recall,What is a context switch?,Saving the state of the running process or thread and restoring that of another.,"A context switch occurs when the CPU stops executing one process and starts another, saving the state of the first (registers, program counter) to memory and loading the second's state. This allows multitasking on single-core processors by rapidly alternating between tasks. While it introduces slight overhead due to saving/restoring data, it enables efficient resource sharing and responsiveness in modern operating systems.",5.7,15.65,3.15,stop,2
+qwen3.5:4b,recall,What are the four necessary conditions for deadlock?,"Mutual exclusion, hold and wait, no preemption and circular wait.","The four necessary conditions for deadlock are: **Mutual Exclusion**, where resources cannot be shared; **Hold and Wait**, where a process holds at least one resource while waiting for another; **No Preemption**, meaning resources cannot be forcibly taken away; and **Circular Wait**, where processes form a cycle of dependencies. Eliminating any one of these conditions can prevent deadlock from occurring.",5.79,16.2,3.15,stop,2
+qwen3.5:4b,recall,What is virtual memory?,"An abstraction that gives each process its own address space, which can exceed physical memory by using disk.","Virtual memory is a memory management technique that extends the apparent size of physical RAM using hard disk space. It allows the OS to run more applications simultaneously by creating a ""virtual"" address space for each process. The hardware (MMU) and software translate these virtual addresses to physical ones, swapping inactive data to the disk when needed. This provides isolation between processes, prevents crashes from spreading, and enables multitasking without requiring all programs to fit in actual RAM at once.",5.73,19.05,3.15,stop,2
+qwen3.5:4b,recall,What is a page fault?,A trap raised when a referenced page is not currently mapped in physical memory.,"A page fault occurs when a process tries to access memory that isn't currently loaded into the physical RAM. Instead of crashing, the OS triggers an interrupt to handle it. It checks if the page exists in the disk's swap space; if so, it loads it into free RAM and updates the process's page table. If no free RAM is available, the OS performs a ""page out,"" moving another file from RAM to disk to make room. This mechanism allows virtual memory to function, enabling programs to use more address space than physically installed.",5.79,21.46,3.15,stop,2
+qwen3.5:4b,recall,What is a semaphore?,An integer synchronization variable accessed through atomic wait and signal operations.,"A semaphore is a synchronization primitive used to control access to shared resources in concurrent programming. It acts like a counter that can only be incremented or decremented by specific operations: `wait` (decrement) and `signal` (increment). 
+
+When the count is zero, processes attempting to decrement it are blocked until another process increments it. This prevents race conditions and ensures mutual exclusion. Semaphores are distinct from mutexes because they allow multiple processes to access a resource simultaneously up to the semaphore's limit, making them versatile for managing pools of resources like file handles or database connections.",5.74,22.95,3.15,stop,2
+qwen3.5:4b,why_how,Why does an operating system need both user mode and kernel mode?,To stop user programs from directly running privileged instructions or damaging the OS and other processes.,"User mode and kernel mode exist to enforce security through privilege separation. In **kernel mode**, the OS has full hardware access, allowing critical tasks like memory management and device control. In **user mode**, applications run with restricted privileges to prevent them from accidentally or maliciously damaging the system. This isolation ensures that if a user program crashes or is compromised, it cannot corrupt kernel data or steal sensitive information, maintaining overall system stability and safety.",5.87,17.84,3.15,stop,2
+qwen3.5:4b,why_how,How does a context switch take place?,"The kernel saves the current registers and program counter, picks the next task, restores its state and switches address space if needed.","A context switch occurs when the CPU switches from executing one process to another. The hardware saves the current process's state (registers, program counter, stack pointer) into its context block in memory. It then loads the saved state of the next process from memory back into the CPU registers. Finally, the CPU resumes execution of that new process at the exact point it was interrupted. This mechanism allows multiple processes to share a single CPU efficiently through time-slicing.",5.79,18.41,3.15,stop,2
+qwen3.5:4b,why_how,Why can First Come First Served scheduling cause the convoy effect?,A long CPU burst makes all the shorter jobs behind it wait.,"First Come First Served (FCFS) causes the **convoy effect** because it strictly processes tasks in arrival order, ignoring their execution time requirements. If a long-running process arrives first, all subsequent short processes must wait in a queue behind it. This creates a ""traffic jam"" where many short jobs are delayed unnecessarily while the single long job executes, leading to poor CPU utilization and increased average waiting times for the entire batch.",5.91,17.7,3.15,stop,2
+qwen3.5:4b,why_how,How can a very small time quantum hurt Round Robin performance?,The CPU spends a large share of its time context switching instead of doing useful work.,"A very small time quantum causes excessive context switching overhead, where the CPU spends more time saving and restoring registers than executing user code. This reduces overall throughput and increases latency for I/O-bound tasks. Additionally, it fragments the CPU's time, preventing long-running processes from completing their work within a single quantum, which can lead to inefficient resource utilization and degraded system performance.",5.95,15.15,3.15,stop,1
+qwen3.5:4b,why_how,Why can a race condition occur when threads share data?,"Operations on shared data can interleave, so the result depends on timing.","A race condition occurs because multiple threads access and modify shared data simultaneously without proper synchronization. Since thread execution is non-deterministic, the order of operations depends on timing rather than logic. If Thread A reads a value while Thread B updates it, Thread A might use an outdated value, leading to incorrect results. This happens because there is no guarantee that all threads will finish their tasks in a specific sequence before accessing shared resources.",6.04,16.88,3.15,stop,2
+qwen3.5:4b,why_how,How does the Banker's algorithm avoid deadlock?,"It grants a request only if the resulting state is safe, meaning all processes can still finish in some order.","The Banker's algorithm avoids deadlock by ensuring the system remains in a **safe state** before granting resource requests. It simulates granting the request to check if there exists a sequence of processes that can complete all their remaining resource needs using currently available resources. If such a sequence exists, the system is safe, and the allocation proceeds; otherwise, the request is denied, preventing the system from entering an unsafe (deadlock-prone) state.",6.05,17.56,3.15,stop,2
+qwen3.5:4b,why_how,Why does thrashing occur?,"Processes lack enough frames for their working sets, so they keep faulting and spend most of their time paging.","Thrashing occurs when a system spends more time swapping pages between RAM and disk than executing actual instructions. This typically happens due to **excessive virtual memory** (too many processes) or **insufficient physical memory**. When the page fault rate is high, the CPU waits for data from the slow disk, drastically reducing throughput and performance until the load decreases.",6.06,14.34,3.15,stop,2
+qwen3.5:4b,why_how,How does a Translation Lookaside Buffer (TLB) speed up address translation?,"It caches recent page-to-frame translations, avoiding a page table access on a hit.","A Translation Lookaside Buffer (TLB) is a small, fast cache inside the CPU that stores recent virtual-to-physical address mappings. Without it, the processor must consult the slow hardware Page Table for every memory access. By keeping frequently used translations in the TLB, the CPU avoids this latency. When a page fault doesn't occur, the TLB hit allows immediate translation, significantly speeding up memory operations compared to the full page table lookup.",6,18.1,3.15,stop,2
+qwen3.5:4b,why_how,Why can FIFO page replacement suffer from Belady's anomaly?,"FIFO lacks the stack property, so adding frames can sometimes increase page faults.","FIFO suffers from Belady's anomaly because it ignores the access pattern of pages, strictly replacing the oldest page regardless of whether that page is needed soon or has been used recently. This causes the system to evict a page that will be accessed immediately after being brought in, leading to unnecessary future page faults. In contrast, optimal replacement looks ahead to minimize faults. Consequently, adding a new page to the FIFO queue can cause the total number of page faults to increase compared to using fewer pages, violating the intuitive expectation that more memory should always reduce or maintain fault counts.",5.47,24.03,3.15,stop,1
+qwen3.5:4b,why_how,"How can priority scheduling lead to starvation, and how does aging help?",Low-priority processes may wait indefinitely. Aging gradually raises their priority.,"Priority scheduling causes **starvation** when high-priority processes continuously arrive or preempt low-priority ones, preventing the latter from ever executing. To fix this, **aging** gradually increases a process's priority over time if it remains in the ready queue. This ensures that even low-priority processes eventually become high enough to run, guaranteeing progress for all tasks without indefinite delays.",5.43,17.15,3.15,stop,2
+qwen3.5:4b,compare,Process vs thread?,Processes have separate address spaces. Threads of one process share memory and resources but have their own stacks and registers.,"A **process** is an independent program with its own memory space, while a **thread** is the smallest unit of execution within a process, sharing that process's memory. Processes are isolated; if one crashes, others remain unaffected. Threads, however, share resources like code and data, making them faster to create and switch between but riskier due to potential shared resource conflicts. Essentially, a process contains one or more threads, which execute concurrently within the same address space.",5.64,19.35,3.15,stop,2
+qwen3.5:4b,compare,Preemptive vs non-preemptive scheduling?,"Preemptive scheduling can take the CPU away from a running process. Non-preemptive scheduling waits until it blocks, yields or finishes.","**Preemptive** scheduling allows the OS to forcibly interrupt a running process to run another one immediately (e.g., via interrupts or time slices). This ensures high responsiveness and fairness, ideal for real-time systems. **Non-preemptive** scheduling keeps a process running until it voluntarily yields the CPU (finishes, blocks, or explicitly requests context switch). While simpler to implement, it can lead to long delays if a single task monopolizes the CPU. The key difference lies in control: preemptive gives the OS absolute authority over execution flow, whereas non-preemptive relies on process cooperation.",5.77,23.68,3.15,stop,2
+qwen3.5:4b,compare,Paging vs segmentation?,Paging uses fixed-size blocks. Segmentation uses variable-size logical units such as code and stack.,"**Paging** divides memory into fixed-size blocks called pages, eliminating external fragmentation and simplifying address translation via hardware tables. **Segmentation** splits memory into variable-sized logical units (segments) based on program structure, allowing logical grouping but often causing internal fragmentation.
+
+Key differences: Paging offers better performance and uniformity; segmentation provides intuitive logical organization but is harder to manage efficiently. Modern systems often combine both (e.g., x86-64), using paging for physical management and segmentation for virtual address space layout.",5.74,21.04,3.15,stop,1
+qwen3.5:4b,compare,Mutex vs binary semaphore?,A mutex has an owner that must unlock it. A binary semaphore can be signalled by another thread.,"A **mutex** is a specialized binary semaphore designed for mutual exclusion, ensuring only one thread accesses a resource at a time. It enforces strict ownership: the thread that acquires the mutex must release it, preventing deadlocks from accidental releases.
+
+In contrast, a **binary semaphore** allows any thread to acquire or release the lock independently. While both limit concurrency to one, binary semaphores lack ownership semantics, making them prone to race conditions if misused. Mutexes are generally preferred for protecting shared data in single-threaded contexts per resource, whereas binary semaphores offer broader flexibility for signaling between arbitrary threads.",5.79,24.17,3.15,stop,1
+qwen3.5:4b,compare,Internal vs external fragmentation?,Internal is wasted space inside allocated blocks. External is free space split into pieces too small or scattered to use.,"**Internal fragmentation** occurs when a process is allocated more memory than it needs within a single block, leaving unused space at the end of that block (wasted inside). This happens because fixed-size blocks cannot perfectly fit variable-sized requests.
+
+**External fragmentation** occurs when free memory exists in the system but is scattered into small, non-contiguous blocks too small to satisfy a specific request. The total free space might be sufficient, but it lacks the necessary contiguity.
+
+In summary: internal waste is inside allocated blocks; external waste is between them. Modern OSs often use paging or compaction to mitigate these issues.",5.81,24.23,3.15,stop,2
+qwen3.5:4b,calculation,"Three processes arrive at time 0 in the order P1, P2, P3, with burst times of 6, 3 and 9 ms. What is the average waiting time under FCFS?","5 ms (waiting times 0, 6 and 9 ms).","Under First-Come-First-Served (FCFS), processes run in arrival order: P1, then P2, then P3.
+
+*   **P1**: Runs from 0 to 6. Waiting time = 0.
+*   **P2**: Runs from 6 to 9. Waiting time = 6.
+*   **P3**: Runs from 9 to 18. Waiting time = 9 + 3 = 12.
+
+Total waiting time = 0 + 6 + 12 = 18 ms.  
+Average waiting time = 18 / 3 = **6 ms**.",5.8,27.85,3.15,stop,0
+qwen3.5:4b,calculation,"Four processes arrive at time 0 with burst times of 8, 4, 2 and 6 ms. What is the average turnaround time under non-preemptive SJF?","10 ms (completion times 2, 6, 12 and 20 ms).","First, sort the processes by burst time (Shortest Job First): P3 (2), P2 (4), P4 (6), P1 (8). Since it is non-preemptive, they execute in this order.
+
+Turnaround times (Arrival + Burst - Wait):
+- P3: 0 + 2 - 0 = **2 ms**
+- P2: 0 + 4 - 0 = **4 ms**
+- P4: 6 + 6 - 0 = **12 ms** (Starts after P3+P2=6)
+- P1: 18 + 8 - 0 = **26 ms** (Starts after P4=18)
+
+Average Turnaround Time = (2 + 4 + 12 + 26) / 4 = 44 / 4 = **11 ms**.",5.81,37.42,3.15,stop,0
+qwen3.5:4b,calculation,A system uses 32-bit logical addresses and 4 KB pages. How many entries does a single-level page table have?,"2^20 = 1,048,576 entries.","With 32-bit logical addresses and 4 KB pages, the page offset requires $\log_2(4096) = 12$ bits. This leaves $32 - 12 = 20$ bits for the page number. Since a single-level page table maps each page number directly to an entry, the total number of entries is $2^{20}$, which equals **1,048,576**.",5.56,20.75,3.15,stop,2
+qwen3.5:4b,calculation,"For the reference string 1, 2, 3, 4, 1, 2, 5 with 3 initially empty frames, how many page faults occur under LRU?",7 page faults.,"With 3 frames and an initial empty state, the sequence **1, 2, 3, 4, 1, 2, 5** causes **7 page faults**.
+
+1. Load **1**: Fault (Frame: [1])
+2. Load **2**: Fault (Frame: [1, 2])
+3. Load **3**: Fault (Frame: [1, 2, 3])
+4. Access **4**: Fault (LRU is 1; evict 1. Frame: [2, 3, 4])
+5. Access **1**: Fault (LRU is 2; evict 2. Frame: [3, 4, 1])
+6. Access **2**: Fault (LRU is 3; evict 3. Frame: [4, 1, 2])
+7. Load **5**: Fault (LRU is 4; evict 4. Frame: [1, 2, 5])
+
+Total faults = 7.",4.96,49.76,3.15,stop,2
+qwen3.5:4b,calculation,"TLB lookup takes 10 ns, memory access takes 100 ns and the TLB hit ratio is 90%. The TLB is checked on every access, there is a single-level page table and there are no page faults. What is the effective access time?","120 ns, from 0.9 x 110 + 0.1 x 210.","The effective access time (EAT) is calculated by weighting the costs of each step by their probability. A hit occurs 90% of the time (TLB lookup + memory), costing $10\text{ns} + 100\text{ns} = 110\text{ns}$. A miss occurs 10% of the time, requiring an additional page table lookup ($10\text{ns}$) before accessing memory ($100\text{ns}$), totaling $120\text{ns}$.
+
+$EAT = (0.9 \times 110\text{ns}) + (0.1 \times 120\text{ns}) = 99\text{ns} + 12\text{ns} = 111\text{ns}$.",5.77,37.21,3.15,stop,0
+gemma3:4b,recall,What is an operating system?,System software that manages hardware and resources and provides services to programs.,"Okay, here’s a quick explanation:
+
+An operating system (OS) is the software that manages all the hardware and software resources of a computer. Think of it as the “traffic controller” – it lets your applications (like web browsers or games) run smoothly by handling things like memory, storage, and input/output devices. 
+
+Popular examples include Windows, macOS, and Linux. 
+
+---
+
+Do you want a deeper dive into a specific aspect, like processes or memory management?",6.68,17.41,2.89,stop,2
+gemma3:4b,recall,What is a process?,A program in execution.,"Okay, let's tackle processes!
+
+A process is essentially a running instance of a program. Think of it like this: you open a web browser (the program), and that's a process. 
+
+Each process has its own memory space, resources, and a unique identifier. The operating system manages these processes, switching between them to give the illusion of multitasking. 
+
+Does that make sense, or would you like a more detailed explanation?",6.75,15.88,2.89,stop,2
+gemma3:4b,recall,What is a thread?,The basic unit of CPU execution within a process.,"Okay, let's tackle threads!
+
+Think of a process as a program – like Microsoft Word. A thread is a *part* of that process. Multiple threads can run *concurrently* within the same process, sharing the same memory space. 
+
+Essentially, they're like mini-programs working together. This allows for things like responsive user interfaces (one thread handles the UI, another handles calculations) – making your programs feel faster and smoother! 
+
+Do you want to delve deeper into a specific aspect, like thread synchronization?",6.71,18.76,2.89,stop,2
+gemma3:4b,recall,What information is stored in a Process Control Block (PCB)?,"Process ID, state, program counter, registers, scheduling information, memory-management information and I/O status.","Okay, let's talk PCBs! A Process Control Block (PCB) is a crucial data structure in an operating system. It holds all the information needed to manage a process. 
+
+Essentially, it contains: the process's state (running, waiting, etc.), program counter, registers, and a process ID.  It's like a snapshot of the process, allowing the OS to switch between them efficiently. Do you want to delve deeper into a specific aspect, like register contents?",6.74,17.34,2.89,stop,2
+gemma3:4b,recall,What is a system call?,The interface through which a program requests a service from the kernel.,"Okay, let's tackle system calls!
+
+Essentially, a system call is a request a user program makes to the operating system for a service. Think of it like asking the OS to do something for you – like reading a file, creating a new process, or accessing hardware. 
+
+It’s how user-level programs interact with the kernel (the core of the OS). System calls switch the program from user mode to kernel mode, allowing the OS to safely manage resources and provide the requested service. 
+
+Do you want a deeper dive into a specific aspect?",6.64,19.83,2.89,stop,2
+gemma3:4b,recall,What is a context switch?,Saving the state of the running process or thread and restoring that of another.,"Okay, let's tackle context switching!
+
+Essentially, a context switch is how an operating system rapidly switches between running different processes (or threads).  
+
+Think of it like this: each process has its own data and state. When the OS switches, it saves the current state of one process and loads the saved state of another, allowing both to run seemingly simultaneously. 
+
+It’s crucial for multitasking and efficient resource utilization! 
+
+Do you want a deeper dive into a specific aspect, like why it's needed or how it's implemented?",6.73,19.24,2.89,stop,2
+gemma3:4b,recall,What are the four necessary conditions for deadlock?,"Mutual exclusion, hold and wait, no preemption and circular wait.","Okay, let’s tackle deadlock! There are four key conditions that *must* be present for a deadlock to occur:
+
+1.  **Mutual Exclusion:** Resources can only be held by one process at a time.
+2.  **Hold and Wait:** A process holds a resource while waiting for another.
+3.  **No Preemption:** A resource cannot be forcibly taken away from a process.
+4.  **Circular Wait:** A chain of processes where each process is waiting for a resource held by the next in the chain. 
+
+Do you want to explore how to *prevent* these conditions?",6.74,21.23,2.89,stop,2
+gemma3:4b,recall,What is virtual memory?,"An abstraction that gives each process its own address space, which can exceed physical memory by using disk.","Okay, let’s tackle virtual memory! 
+
+Essentially, virtual memory tricks your programs into thinking they have more RAM than actually exists. It does this by using a portion of your hard drive as an extension of RAM. 
+
+When a program needs data not currently in RAM, the OS swaps it in and out – this is called paging. This allows larger programs to run and improves multitasking, even with limited physical RAM. 
+
+Does that make sense?",6.56,16.36,2.89,stop,2
+gemma3:4b,recall,What is a page fault?,A trap raised when a referenced page is not currently mapped in physical memory.,"Okay, let's tackle page faults!
+
+A page fault is a situation where a program tries to access a memory page that isn't currently loaded into RAM. Your computer's operating system handles this. 
+
+Essentially, the OS has to: 1) Locate the missing page on the hard drive, 2) Bring it into RAM, and 3) Restart the program's instruction that caused the fault. 
+
+Page faults are a normal part of memory management and can slow things down if they happen frequently!",6.38,19.28,2.89,stop,2
+gemma3:4b,recall,What is a semaphore?,An integer synchronization variable accessed through atomic wait and signal operations.,"Okay, let's tackle semaphores! 
+
+A semaphore is essentially a signaling mechanism in an operating system. Think of it like a counter that controls access to a shared resource – like a printer or a database. 
+
+It has two main states: a counting value and a value of 0 (which acts as a ""stop"" signal). Processes can increment (increase) or decrement (decrease) the semaphore value to signal availability or unavailability of the resource. 
+
+Does that make sense?",6.75,17.33,2.89,stop,1
+gemma3:4b,why_how,Why does an operating system need both user mode and kernel mode?,To stop user programs from directly running privileged instructions or damaging the OS and other processes.,"Okay, great question! An OS uses user mode and kernel mode for security and stability. 
+
+**User mode** is for normal applications – they have limited access to system resources to prevent crashes or malicious actions. 
+
+**Kernel mode** is for the OS itself. It has full access and control, managing hardware and resources. 
+
+Switching between modes (using ""context switching"") allows applications to safely interact with the system without risking damage or instability.  Think of it like a guarded gate!",6.54,18.17,2.89,stop,2
+gemma3:4b,why_how,How does a context switch take place?,"The kernel saves the current registers and program counter, picks the next task, restores its state and switches address space if needed.","Okay, here’s a quick explanation of context switching:
+
+A context switch is how an OS rapidly switches between running different processes. It’s like quickly saving and reloading a game. 
+
+Here’s how it works: 
+1.  The OS saves the current state of the running process (registers, memory pointers, etc.) – this is the ""context.""
+2.  It then loads the saved context for the *next* process to run.
+3.  The new process starts executing. 
+
+This happens super fast, giving the illusion of multiple processes running simultaneously! 
+
+",6.7,20.98,2.89,stop,2
+gemma3:4b,why_how,Why can First Come First Served scheduling cause the convoy effect?,A long CPU burst makes all the shorter jobs behind it wait.,"Okay, let's tackle the convoy effect with FCFS!
+
+First Come, First Served (FCFS) creates a ""piggyback"" effect.  When Process A arrives and starts running, it blocks Process B (which was waiting). Process B then blocks Process C, and so on. 
+
+Essentially, each process ""piggybacks"" on the one before it, leading to a long chain of processes waiting for the previous one to finish. This dramatically increases average waiting time, unlike more sophisticated scheduling algorithms.",6.37,19.31,2.89,stop,1
+gemma3:4b,why_how,How can a very small time quantum hurt Round Robin performance?,The CPU spends a large share of its time context switching instead of doing useful work.,"Okay, let's tackle that! A tiny time quantum in Round Robin scheduling can actually *hurt* performance. 
+
+Here's why:  If the quantum is too short, the CPU spends a huge amount of time switching between processes – more time context-switching than actually executing code. This ""overhead"" significantly reduces overall throughput and can make the system feel sluggish. 
+
+Essentially, you're paying more for the rapid switching than you're gaining in responsiveness.",6.57,17.32,2.89,stop,2
+gemma3:4b,why_how,Why can a race condition occur when threads share data?,"Operations on shared data can interleave, so the result depends on timing.","Okay, here's the quick explanation:
+
+A race condition happens when multiple threads try to access and modify shared data simultaneously. Because threads execute concurrently, the final result depends on the *order* in which they access the data. 
+
+If one thread reads a value, then another thread modifies it before the first thread uses the updated value, you get an unpredictable and potentially incorrect outcome.  Synchronization mechanisms (like locks) are needed to manage this!",6.65,16.37,2.89,stop,2
+gemma3:4b,why_how,How does the Banker's algorithm avoid deadlock?,"It grants a request only if the resulting state is safe, meaning all processes can still finish in some order.","The Banker's Algorithm aims to prevent deadlock by proactively checking for resource availability *before* a process requests a resource. 
+
+It maintains a ""claim"" table showing each process's desired resource allocation and a ""hold"" table showing what's currently allocated. Before granting a request, the system verifies if sufficient resources are available *and* if granting the request won't create a circular wait condition. If not, the request is denied, preventing the deadlock. 
+
+Essentially, it’s a pre-emptive approach!",6.79,18.36,2.89,stop,1
+gemma3:4b,why_how,Why does thrashing occur?,"Processes lack enough frames for their working sets, so they keep faulting and spend most of their time paging.","Thrashing happens in virtual memory systems when the page table – which tracks active memory pages – gets constantly swapped between RAM and secondary storage (like a hard drive). 
+
+Essentially, the CPU spends *more time swapping pages* than actually processing data. This is incredibly slow! 
+
+It’s like constantly flipping through a book instead of reading it.  Too many processes competing for memory, or insufficient RAM, are the main causes.",6.79,15.34,2.89,stop,1
+gemma3:4b,why_how,How does a Translation Lookaside Buffer (TLB) speed up address translation?,"It caches recent page-to-frame translations, avoiding a page table access on a hit.","Okay, let's tackle the TLB! 
+
+The Translation Lookaside Buffer (TLB) is a small, fast cache that stores recent translations between virtual and physical memory addresses. Instead of repeatedly consulting the page table for each address translation, the TLB provides a quick lookup. 
+
+If the translation is found in the TLB (a ""TLB hit""), the physical address is immediately available. This dramatically speeds up memory access, as it bypasses the slower page table walk. 
+
+Does that make sense?",6.8,18.42,2.89,stop,2
+gemma3:4b,why_how,Why can FIFO page replacement suffer from Belady's anomaly?,"FIFO lacks the stack property, so adding frames can sometimes increase page faults.","FIFO (First-In, First-Out) can exhibit Belady's anomaly because it *always* replaces the oldest page, regardless of whether that page is currently needed. 
+
+If a page needed recently is swapped out by FIFO, and then another page is needed *before* the original page is brought back, Belady's anomaly occurs – an increase in the number of page faults.  It’s a simple algorithm, but its lack of foresight makes it vulnerable to this specific situation.",6.8,17.57,2.89,stop,0
+gemma3:4b,why_how,"How can priority scheduling lead to starvation, and how does aging help?",Low-priority processes may wait indefinitely. Aging gradually raises their priority.,"Okay, let's tackle priority scheduling and starvation!
+
+Priority scheduling assigns higher priority to certain processes, aiming for faster execution. However, a low-priority process could *starve* – perpetually waiting – if higher-priority processes continuously arrive and get scheduled. 
+
+“Aging” is a technique to combat this. It gradually increases the priority of lower-priority processes over time, giving them a fairer chance to eventually run, preventing indefinite starvation. 
+
+Do you want me to elaborate on any specific aspect, like different aging algorithms?",6.74,18.81,2.89,stop,2
+gemma3:4b,compare,Process vs thread?,Processes have separate address spaces. Threads of one process share memory and resources but have their own stacks and registers.,"Okay, let's clarify processes and threads!
+
+**Processes** are independent programs with their own memory space. Think of them as separate applications – like Chrome and Word running simultaneously. They're heavier and slower to switch between.
+
+**Threads**, on the other hand, are smaller units *within* a process.  Multiple threads share the same process's memory. They're lighter and faster to switch, allowing a single process to do multiple things concurrently. 
+
+Does that make sense? Would you like me to elaborate on a specific aspect?",6.4,19.76,2.89,stop,2
+gemma3:4b,compare,Preemptive vs non-preemptive scheduling?,"Preemptive scheduling can take the CPU away from a running process. Non-preemptive scheduling waits until it blocks, yields or finishes.","Okay, let's break down preemptive vs. non-preemptive scheduling!
+
+**Non-preemptive:** Once a process gets the CPU, it runs until it voluntarily yields (e.g., finishes its task or blocks waiting for I/O).  It's simple but can lead to one process hogging the CPU.
+
+**Preemptive:** The OS can interrupt a running process and give the CPU to another process, even if the first process hasn't finished. This improves overall system responsiveness and fairness, but adds complexity. 
+
+Does that make sense? Would you like to delve deeper into a specific aspect?",6.64,21.8,2.89,stop,2
+gemma3:4b,compare,Paging vs segmentation?,Paging uses fixed-size blocks. Segmentation uses variable-size logical units such as code and stack.,"Okay, let's quickly cover paging vs. segmentation!
+
+**Paging** divides memory into fixed-size blocks called ""pages,"" simplifying memory management but can lead to internal fragmentation (wasted space within a page).
+
+**Segmentation** divides memory into variable-sized chunks based on logical program sections (code, data, etc.). This offers better protection and aligns with program structure, but can cause external fragmentation (gaps between allocated segments). 
+
+Modern operating systems primarily use paging for its efficiency. 😊 
+
+Do you want a deeper dive into a specific aspect?",6.8,19.19,2.89,stop,2
+gemma3:4b,compare,Mutex vs binary semaphore?,A mutex has an owner that must unlock it. A binary semaphore can be signalled by another thread.,"Okay, let's break down mutexes vs. binary semaphores!
+
+**Mutexes** are specifically for *mutual exclusion* – ensuring only one thread accesses a shared resource at a time. They're often used with locks and unlocks.
+
+**Binary semaphores** are more general. They manage access to a resource, but can be used for signaling between threads (counting up and down). A binary semaphore *can* act like a mutex, but it's not limited to that purpose. 
+
+Essentially, a mutex is a specialized type of binary semaphore. 😊 
+
+Do you want to delve deeper into a specific aspect?",6.77,21.63,2.89,stop,1
+gemma3:4b,compare,Internal vs external fragmentation?,Internal is wasted space inside allocated blocks. External is free space split into pieces too small or scattered to use.,"Okay, let’s tackle fragmentation!
+
+**Internal fragmentation** happens when a process needs a *little* bit of memory within an allocated block, but the block isn't perfectly sized – it's wasted *inside* that block.
+
+**External fragmentation** occurs when there’s enough total free memory, but it’s broken up into small, non-contiguous pieces, making it impossible to satisfy a larger process request. 
+
+Essentially, it’s about how memory is *arranged*, not how much is available.  Do you want me to elaborate on either?",6.74,19.64,2.89,stop,2
+gemma3:4b,calculation,"Three processes arrive at time 0 in the order P1, P2, P3, with burst times of 6, 3 and 9 ms. What is the average waiting time under FCFS?","5 ms (waiting times 0, 6 and 9 ms).","Okay, let's calculate the average waiting time under First-Come, First-Served (FCFS) scheduling.
+
+*   P1 arrives at 0, departs at 6ms. Waiting time = 0ms.
+*   P2 arrives at 6ms, departs at 9ms. Waiting time = 6ms.
+*   P3 arrives at 9ms, departs at 18ms. Waiting time = 9ms.
+
+Total waiting time = 0 + 6 + 9 = 15ms.
+
+Average waiting time = Total waiting time / Number of processes = 15ms / 3 = **5ms**.",6.75,24.5,2.89,stop,2
+gemma3:4b,calculation,"Four processes arrive at time 0 with burst times of 8, 4, 2 and 6 ms. What is the average turnaround time under non-preemptive SJF?","10 ms (completion times 2, 6, 12 and 20 ms).","Okay, let's calculate the average turnaround time for the non-preemptive Shortest Job First (SJF) scheduling.
+
+Here's the breakdown:
+
+1.  **Process Order:** Processes are sorted by burst time: 2, 4, 6, 8
+2.  **Completion Times:**
+    *   Process 2: 2 ms
+    *   Process 4: 6 + 4 = 10 ms
+    *   Process 6: 10 + 2 = 12 ms
+    *   Process 8: 12 + 6 = 18 ms
+3.  **Average Turnaround Time:** (2 + 10 + 12 + 18) / 4 = 42 / 4 = 10.5 ms 
+
+Therefore, the average turnaround time is 10.5 ms.",6.69,32.25,2.89,stop,0
+gemma3:4b,calculation,A system uses 32-bit logical addresses and 4 KB pages. How many entries does a single-level page table have?,"2^20 = 1,048,576 entries.","Okay, let's break this down.
+
+A 32-bit logical address means you have 32 bits to represent the address.  Each page is 4KB (4096 bytes), which needs to be divided into units that align with the logical address.
+
+To find the number of entries, divide the logical address size by the page size: 32 bits / 4096 bytes = 8 entries.
+
+Therefore, a single-level page table would have **8** entries.",6.81,19.08,2.89,stop,0
+gemma3:4b,calculation,"For the reference string 1, 2, 3, 4, 1, 2, 5 with 3 initially empty frames, how many page faults occur under LRU?",7 page faults.,"Okay, let's break this down. LRU (Least Recently Used) evicts the page that hasn't been used for the longest time.
+
+1.  **1:** Page Fault (Frame 1)
+2.  **2:** Page Fault (Frame 2)
+3.  **3:** Page Fault (Frame 3)
+4.  **4:** Page Fault (Frame 1)
+5.  **1:** Page Fault (Frame 2) - 3 is evicted
+6.  **2:** Page Fault (Frame 3) - 1 is evicted
+7.  **5:** Page Fault (Frame 1)
+
+Therefore, there are a total of **7** page faults. Do you want to try another example?",6.47,28.49,2.89,stop,2
+gemma3:4b,calculation,"TLB lookup takes 10 ns, memory access takes 100 ns and the TLB hit ratio is 90%. The TLB is checked on every access, there is a single-level page table and there are no page faults. What is the effective access time?","120 ns, from 0.9 x 110 + 0.1 x 210.","Okay, let’s break this down.
+
+*   **TLB Lookup:** 10 ns
+*   **TLB Miss (forced memory access):** 100 ns
+*   **Hit Ratio:** 90% means 90% of accesses are TLB hits, saving the 100ns memory access.
+
+**Effective Access Time:** (10% * 100ns) + (90% * 10ns) = 10 ns + 9 ns = **19 ns** 
+
+Do you want to explore how page tables affect this?",6.24,25,2.89,stop,0
