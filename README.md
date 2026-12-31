@@ -26,3 +26,34 @@ Top paragraph correct, on 8 questions about my OS notes:
 - Both methods missed the question using the abbreviation "PCB"
 - A small model can give wrong answers
 - No memory between questions in `rag_chat.py`
+
+
+## Model comparison
+Three local models answered the same 30 operating systems questions,
+without access to my notes. Run on a Windows 10 laptop with 12 GB RAM.
+
+| Model | Score (/60) | Tokens/sec | Seconds per answer | Memory (GB) |
+|---|---|---|---|---|
+| llama3.2:3b | 30 | 8.4 | 15.0 | 2.57 |
+| qwen3.5:4b | 50 | 5.8 | 22.1 | 3.15 |
+| gemma3:4b | 47 | 6.7 | 19.8 | 2.89 |
+
+| Model | Recall (/20) | Why/how (/20) | Compare (/10) | Calculation (/10) |
+|---|---|---|---|---|
+| llama3.2:3b | 17 | 9 | 4 | 0 |
+| qwen3.5:4b | 20 | 18 | 8 | 4 |
+| gemma3:4b | 19 | 15 | 9 | 4 |
+
+### Findings
+- Llama 3.2 was fastest but weakest on reasoning and calculations.
+- Qwen 3.5 scored highest and was slowest. Its lead over Gemma 3 is small.
+- No model got more than 4/10 on calculations.
+
+### How answers were scored
+AI-graded (by Claude) against my reference answers: 2 correct,
+1 partly correct, 0 wrong. One run and one grading pass.
+
+### Reproduce
+Pull `qwen3.5:4b` and `gemma3:4b`, set `LIMIT = 30` in `compare.py`,
+then run `python compare.py`. It overwrites `comparison.csv`.
+To total the saved scores, run `python summarize.py`.
